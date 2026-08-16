@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elizabeth Praça | Psicologia Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F4F6EF;
+    --surface: #FFFFFF;
+    --ink: #33392C;
+    --ink-soft: #5B6350;
+    --sage: #6E8262;
+    --sage-deep: #47563E;
+    --blush: #E7C3B6;
+    --lavender: #DAD3E8;
+    --line: #DEE3D3;
+    --radius: 22px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Karla', sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .display{
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin: 0;
+    color: var(--sage-deep);
+  }
+
+  a{ color: inherit; }
+  img{ max-width: 100%; display:block; }
+
+  .wrap{
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- focus ---------- */
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--sage-deep);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(244,246,239,0.86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    padding: 18px 0;
+  }
+  .brand{
+    font-family:'Fraunces', serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--sage-deep);
+  }
+  .brand span{ color: var(--sage); font-weight: 400; }
+  nav.links{
+    display:flex;
+    gap: 32px;
+    font-size: 0.95rem;
+  }
+  nav.links a{
+    text-decoration:none;
+    color: var(--ink-soft);
+    position: relative;
+    padding-bottom: 2px;
+  }
+  nav.links a:hover{ color: var(--sage-deep); }
+  @media (max-width: 760px){
+    nav.links{ display:none; }
+  }
+
+  .btn-whats{
+    display:inline-flex;
+    align-items:center;
+    gap: 9px;
+    background: var(--sage-deep);
+    color: #fff;
+    padding: 12px 22px;
+    border-radius: 100px;
+    text-decoration:none;
+    font-weight: 600;
+    font-size: 0.92rem;
+    box-shadow: 0 6px 18px rgba(71,86,62,0.25);
+    transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+    white-space: nowrap;
+  }
+  .btn-whats:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(71,86,62,0.32);
+    background: var(--sage);
+  }
+  .btn-whats svg{ width:18px; height:18px; }
+
+  /* ---------- hero / breathing signature ---------- */
+  .hero{
+    padding: 86px 0 60px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items:center;
+    gap: 40px;
+  }
+  @media (max-width: 860px){
+    .hero{ grid-template-columns: 1fr; padding-top: 56px; text-align:center; }
+    .hero .breathe-wrap{ order:-1; margin: 0 auto 8px; }
+  }
+
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sage-deep);
+    background: rgba(110,130,98,0.1);
+    padding: 7px 14px;
+    border-radius: 100px;
+    margin-bottom: 22px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:7px; height:7px;
+    border-radius:50%;
+    background: var(--sage);
+  }
+
+  .hero h1{
+    font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+    line-height: 1.12;
+    margin-bottom: 22px;
+  }
+  .hero h1 em{
+    font-style: italic;
+    color: var(--sage);
+  }
+  .hero p.lead{
+    font-size: 1.12rem;
+    color: var(--ink-soft);
+    max-width: 46ch;
+    margin-bottom: 30px;
+  }
+  @media (max-width: 860px){ .hero p.lead{ margin-left:auto; margin-right:auto; } }
+
+  .hero-ctas{ display:flex; gap: 16px; align-items:center; flex-wrap: wrap; }
+  @media (max-width: 860px){ .hero-ctas{ justify-content:center; } }
+
+  .link-ghost{
+    text-decoration: none;
+    color: var(--sage-deep);
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-bottom: 1.5px solid var(--sage-deep);
+    padding-bottom: 2px;
+  }
+
+  /* breathing circle */
+  .breathe-wrap{
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    max-width: 380px;
+    margin-left: auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .ring{
+    position:absolute;
+    border-radius:50%;
+    border: 1.5px solid rgba(110,130,98,0.35);
+  }
+  .ring.r1{ inset: 0; animation: breathe 7s ease-in-out infinite; }
+  .ring.r2{ inset: 12%; animation: breathe 7s ease-in-out infinite; animation-delay: -1.2s; border-color: rgba(218,211,232,0.6); }
+  .ring.r3{ inset: 24%; animation: breathe 7s ease-in-out infinite; animation-delay: -2.4s; border-color: rgba(231,195,182,0.6); }
+  .core{
+    position:relative;
+    width: 46%;
+    aspect-ratio:1;
+    border-radius:50%;
+    background: radial-gradient(circle at 34% 30%, #ffffff, var(--sage) 78%);
+    box-shadow: 0 20px 45px rgba(71,86,62,0.28);
+    animation: breathe-core 7s ease-in-out infinite;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .core span{
+    font-family:'Fraunces', serif;
+    font-style: italic;
+    color: #fff;
+    font-size: 0.95rem;
+    opacity: 0.95;
+  }
+  @keyframes breathe{
+    0%, 100%{ transform: scale(0.94); opacity: 0.55; }
+    50%{ transform: scale(1.04); opacity: 1; }
+  }
+  @keyframes breathe-core{
+    0%, 100%{ transform: scale(0.92); }
+    50%{ transform: scale(1.05); }
+  }
+
+  /* ---------- section shell ---------- */
+  section{ padding: 74px 0; }
+  .section-head{
+    max-width: 620px;
+    margin: 0 auto 46px;
+    text-align:center;
+  }
+  .section-head .eyebrow{ margin-bottom:14px; }
+  .section-head h2{ font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 14px; }
+  .section-head p{ color: var(--ink-soft); }
+
+  .reveal{
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in{ opacity:1; transform: translateY(0); }
+
+  /* ---------- sobre ---------- */
+  .about{
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .about-grid{
+    display:grid;
+    grid-template-columns: 260px 1fr;
+    gap: 52px;
+    align-items:start;
+  }
+  @media (max-width: 760px){
+    .about-grid{ grid-template-columns: 1fr; }
+  }
+  .photo-slot{
+    width: 100%;
+    aspect-ratio: 3/3.6;
+    border-radius: var(--radius);
+    background: linear-gradient(155deg, var(--lavender), var(--blush));
+    display:flex;
+    flex-direction: column;
+    align-items:center;
+    justify-content:center;
+    gap: 10px;
+    color: var(--sage-deep);
+    text-align:center;
+    padding: 20px;
+  }
+  .photo-slot .initials{
+    width: 78px; height:78px;
+    border-radius:50%;
+    background: rgba(255,255,255,0.65);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces', serif;
+    font-size: 1.6rem;
+    color: var(--sage-deep);
+  }
+  .photo-slot small{ font-size: 0.78rem; opacity: 0.8; max-width: 20ch; }
+
+  .about h2{ font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 6px; }
+  .crp-tag{
+    display:inline-block;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    background: rgba(110,130,98,0.09);
+    padding: 5px 12px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+  .about p{ color: var(--ink-soft); margin-bottom: 16px; }
+  .about-quote{
+    font-family:'Fraunces', serif;
+    font-style: italic;
+    color: var(--sage-deep);
+    font-size: 1.15rem;
+    border-left: 2px solid var(--sage);
+    padding-left: 18px;
+    margin-top: 26px;
+  }
+
+  /* ---------- áreas ---------- */
+  .areas-grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+  @media (max-width: 860px){ .areas-grid{ grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px){ .areas-grid{ grid-template-columns: 1fr; } }
+
+  .area-card{
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px 22px;
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  .area-card:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 16px 30px rgba(71,86,62,0.1);
+    border-color: transparent;
+  }
+  .area-card .dot{
+    width: 34px; height:34px;
+    border-radius: 10px;
+    background: rgba(110,130,98,0.12);
+    margin-bottom: 16px;
+    display:flex; align-items:center; justify-content:center;
+    color: var(--sage-deep);
+    font-family:'Fraunces', serif;
+    font-style: italic;
+  }
+  .area-card h3{ font-size: 1.02rem; margin-bottom: 8px; font-family:'Karla',sans-serif; font-weight:700; color: var(--ink); }
+  .area-card p{ font-size: 0.92rem; color: var(--ink-soft); margin:0; }
+
+  .areas-note{
+    text-align:center;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin-top: 30px;
+    opacity: 0.75;
+  }
+
+  /* ---------- como funciona ---------- */
+  .how{ background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .steps{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    counter-reset: step;
+  }
+  @media (max-width: 760px){ .steps{ grid-template-columns: 1fr; } }
+  .step{ position:relative; padding-left: 4px; }
+  .step .num{
+    font-family:'Fraunces', serif;
+    font-style: italic;
+    font-size: 2.4rem;
+    color: var(--blush);
+    line-height:1;
+    margin-bottom: 14px;
+  }
+  .step h3{ font-family:'Karla',sans-serif; font-weight:700; font-size:1.05rem; margin-bottom:8px; color: var(--ink); }
+  .step p{ color: var(--ink-soft); font-size: 0.94rem; margin:0; }
+
+  /* ---------- cta final ---------- */
+  .cta-final{
+    text-align:center;
+    padding: 90px 0;
+  }
+  .cta-final h2{ font-size: clamp(1.7rem, 3.4vw, 2.4rem); margin-bottom: 16px; }
+  .cta-final p{ color: var(--ink-soft); max-width: 46ch; margin: 0 auto 32px; }
+
+  /* ---------- footer ---------- */
+  footer{
+    border-top: 1px solid var(--line);
+    padding: 40px 0;
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+  }
+  .foot-grid{
+    display:flex;
+    justify-content: space-between;
+    align-items:flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .foot-grid strong{ color: var(--sage-deep); font-family:'Fraunces', serif; font-weight:500; }
+  footer .legal{ margin-top: 26px; font-size: 0.78rem; opacity: 0.65; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">Elizabeth <span>Praça</span></div>
+    <nav class="links">
+      <a href="#sobre">Sobre</a>
+      <a href="#areas">Atuação</a>
+      <a href="#como-funciona">Atendimento</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn-whats" href="https://wa.me/5561991040633?text=Ol%C3%A1%2C%20Elizabeth!%20Vi%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20sess%C3%A3o." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.44 1.32 4.94L2 22l5.29-1.39c1.44.79 3.07 1.2 4.75 1.2h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.1c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.11.11-1.79-.11-.41-.13-.94-.3-1.62-.6-2.85-1.23-4.71-4.1-4.85-4.29-.14-.19-1.16-1.55-1.16-2.96 0-1.4.73-2.09 1-2.38.24-.27.53-.33.71-.33h.5c.16 0 .38-.02.58.45.24.57.8 1.98.87 2.12.07.15.11.32.02.51-.09.19-.14.31-.28.47-.14.16-.29.36-.42.48-.14.14-.29.28-.12.55.16.27.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.23 1.38.27.14.42.12.58-.07.16-.19.68-.79.86-1.06.18-.27.36-.22.6-.13.24.09 1.55.73 1.82.86.27.14.45.2.51.32.07.11.07.66-.17 1.34z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap" style="display:grid; grid-template-columns: 1.1fr 0.9fr; gap:40px; align-items:center;">
+    <div>
+      <div class="eyebrow">Psicologia clínica &middot; atendimento 100% online</div>
+      <h1>Um espaço para <em>respirar</em>,<br> pensar e se cuidar.</h1>
+      <p class="lead">Sessões de psicoterapia online, individuais e acolhedoras, para quem busca entender melhor os próprios sentimentos — de onde estiver.</p>
+      <div class="hero-ctas">
+        <a class="btn-whats" href="https://wa.me/5561991040633?text=Ol%C3%A1%2C%20Elizabeth!%20Vi%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20sess%C3%A3o." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.44 1.32 4.94L2 22l5.29-1.39c1.44.79 3.07 1.2 4.75 1.2h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.1c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.11.11-1.79-.11-.41-.13-.94-.3-1.62-.6-2.85-1.23-4.71-4.1-4.85-4.29-.14-.19-1.16-1.55-1.16-2.96 0-1.4.73-2.09 1-2.38.24-.27.53-.33.71-.33h.5c.16 0 .38-.02.58.45.24.57.8 1.98.87 2.12.07.15.11.32.02.51-.09.19-.14.31-.28.47-.14.16-.29.36-.42.48-.14.14-.29.28-.12.55.16.27.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.23 1.38.27.14.42.12.58-.07.16-.19.68-.79.86-1.06.18-.27.36-.22.6-.13.24.09 1.55.73 1.82.86.27.14.45.2.51.32.07.11.07.66-.17 1.34z"/></svg>
+          Agendar uma conversa
+        </a>
+        <a class="link-ghost" href="#como-funciona">Como funciona o atendimento</a>
+      </div>
+    </div>
+    <div class="breathe-wrap">
+      <div class="ring r1"></div>
+      <div class="ring r2"></div>
+      <div class="ring r3"></div>
+      <div class="core"><span>respire</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="sobre">
+  <div class="wrap about-grid reveal">
+    <div class="photo-slot">
+      <div class="initials">EP</div>
+      <small>Foto profissional em breve</small>
+    </div>
+    <div>
+      <h2>Elizabeth Amado da Silva Praça</h2>
+      <span class="crp-tag">CRP a inserir</span>
+      <p>Sou psicóloga e atendo online, com um olhar atento e sem julgamentos para as questões que você traz. Acredito que a terapia é, antes de tudo, um espaço de escuta — um lugar onde você pode desacelerar e se olhar com mais gentileza.</p>
+      <p>Meu trabalho é construído a partir da confiança e do respeito ao tempo de cada pessoa, com sessões pensadas para caber na sua rotina, onde quer que você esteja.</p>
+      <p class="about-quote">"Terapia não é sobre ter todas as respostas prontas — é sobre ter companhia enquanto você as encontra."</p>
+    </div>
+  </div>
+</section>
+
+<section id="areas">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Áreas de atuação</div>
+      <h2>Temas que costumo acompanhar em consultório</h2>
+      <p>Alguns exemplos do que trago no acolhimento clínico — essa lista pode ser ajustada conforme a especialidade dela.</p>
+    </div>
+    <div class="areas-grid reveal">
+      <div class="area-card">
+        <div class="dot">an</div>
+        <h3>Ansiedade e estresse</h3>
+        <p>Acolhimento para lidar com pensamentos acelerados, tensão constante e sobrecarga do dia a dia.</p>
+      </div>
+      <div class="area-card">
+        <div class="dot">au</div>
+        <h3>Autoconhecimento</h3>
+        <p>Espaço de escuta para entender padrões, escolhas e a própria história com mais clareza.</p>
+      </div>
+      <div class="area-card">
+        <div class="dot">re</div>
+        <h3>Relacionamentos</h3>
+        <p>Reflexão sobre vínculos afetivos, familiares e limites nas relações do cotidiano.</p>
+      </div>
+      <div class="area-card">
+        <div class="dot">lu</div>
+        <h3>Luto e transições</h3>
+        <p>Apoio em momentos de perda, mudança de fase ou reorganização da vida.</p>
+      </div>
+    </div>
+    <p class="areas-note">* Os temas acima são exemplos de placeholder — envie as áreas reais de atuação para personalizar esta seção.</p>
+  </div>
+</section>
+
+<section class="how" id="como-funciona">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Atendimento online</div>
+      <h2>Como funciona a primeira conversa</h2>
+      <p>Todo o processo começa por uma mensagem simples no WhatsApp — sem burocracia.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step">
+        <div class="num">01</div>
+        <h3>Chame no WhatsApp</h3>
+        <p>Você manda uma mensagem contando um pouco do que te trouxe até aqui.</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h3>Combinamos o horário</h3>
+        <p>Alinhamos juntas o melhor dia e horário para a sua primeira sessão.</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h3>Sessão por videochamada</h3>
+        <p>O atendimento acontece online, com a mesma privacidade de um consultório.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final" id="contato">
+  <div class="wrap reveal">
+    <div class="eyebrow" style="justify-content:center;">Vamos conversar?</div>
+    <h2>O primeiro passo pode ser<br> uma mensagem simples.</h2>
+    <p>Estou disponível para atendimento online, com horários flexíveis para se encaixar na sua rotina.</p>
+    <a class="btn-whats" href="https://wa.me/5561991040633?text=Ol%C3%A1%2C%20Elizabeth!%20Vi%20seu%20site%20e%20gostaria%20de%20agendar%20uma%20sess%C3%A3o." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.44 1.32 4.94L2 22l5.29-1.39c1.44.79 3.07 1.2 4.75 1.2h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.1c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.11.11-1.79-.11-.41-.13-.94-.3-1.62-.6-2.85-1.23-4.71-4.1-4.85-4.29-.14-.19-1.16-1.55-1.16-2.96 0-1.4.73-2.09 1-2.38.24-.27.53-.33.71-.33h.5c.16 0 .38-.02.58.45.24.57.8 1.98.87 2.12.07.15.11.32.02.51-.09.19-.14.31-.28.47-.14.16-.29.36-.42.48-.14.14-.29.28-.12.55.16.27.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.23 1.38.27.14.42.12.58-.07.16-.19.68-.79.86-1.06.18-.27.36-.22.6-.13.24.09 1.55.73 1.82.86.27.14.45.2.51.32.07.11.07.66-.17 1.34z"/></svg>
+      Falar no WhatsApp agora
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <strong>Elizabeth Amado da Silva Praça</strong><br>
+      Psicóloga &middot; CRP a inserir<br>
+      Atendimento psicológico online
+    </div>
+    <div>
+      WhatsApp: (61) 99104-0633<br>
+      <a href="https://wa.me/5561991040633" target="_blank" rel="noopener" style="color:var(--sage-deep); text-decoration:none; font-weight:600;">wa.me/5561991040633</a>
+    </div>
+  </div>
+  <div class="wrap legal">
+    Este site tem caráter informativo e não substitui atendimento de urgência. Em caso de crise ou risco imediato, procure o CVV (188) ou o serviço de emergência mais próximo.
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
